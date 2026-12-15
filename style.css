@@ -775,37 +775,6 @@ footer :focus-visible{
     margin-top:36px;
 }
 
-.btn-lattes{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    background:var(--primary);
-    color:var(--white);
-    padding:15px 36px;
-    border-radius:50px;
-    font-weight:600;
-    font-size:0.95rem;
-    letter-spacing:0.2px;
-    box-shadow:0 4px 14px rgba(40, 89, 79, 0.25);
-    transition:background .3s, transform .2s, box-shadow .3s;
-}
-
-.btn-lattes::after{
-    content:"→";
-    transition:transform .2s;
-}
-
-.btn-lattes:hover{
-    background:var(--primary-light);
-    transform:translateY(-3px);
-    box-shadow:0 8px 20px rgba(40, 89, 79, 0.3);
-}
-
-.btn-lattes:hover::after{
-    transform:translateX(4px);
-}
-
 /* ==================================================
    AVALIAÇÕES (GOOGLE)
 ================================================== */
@@ -1312,4 +1281,206 @@ footer{
     font-weight:600;
     color:var(--primary);
     font-size:0.95rem;
+}
+
+/* ==================================================
+   TELECONSULTA, CREDENCIAIS DO HERO E BOTÃO DO CURRÍCULO
+================================================== */
+
+/* ==================================================
+   BOTÃO "AGENDE UMA TELECONSULTA" (topo, hero e rodapé)
+================================================== */
+
+.btn-whatsapp.btn-teleconsulta{
+    font-size:1rem;
+    font-weight:700;
+    padding:13px 26px;
+    border-radius:50px;
+    border:2px solid rgba(255,255,255,0.9);
+    box-shadow:0 4px 16px rgba(24, 136, 66, 0.45);
+}
+
+.btn-whatsapp.btn-teleconsulta .whatsapp-icon{
+    width:22px;
+    height:22px;
+}
+
+.btn-whatsapp.btn-teleconsulta:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 8px 22px rgba(24, 136, 66, 0.55);
+}
+
+/* texto curto só aparece no celular */
+.btn-teleconsulta .txt-curto{
+    display:none;
+}
+
+/* pulso discreto para chamar atenção (desligado se o usuário preferir menos movimento) */
+@media (prefers-reduced-motion: no-preference){
+    .topbar .btn-teleconsulta{
+        animation:pulso-teleconsulta 2.8s ease-out infinite;
+    }
+}
+
+@keyframes pulso-teleconsulta{
+    0%   { box-shadow:0 4px 16px rgba(24, 136, 66, 0.45), 0 0 0 0 rgba(255, 255, 255, 0.55); }
+    70%  { box-shadow:0 4px 16px rgba(24, 136, 66, 0.45), 0 0 0 12px rgba(255, 255, 255, 0); }
+    100% { box-shadow:0 4px 16px rgba(24, 136, 66, 0.45), 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* versão grande, dentro do hero (fundo claro: sem a borda branca) */
+.btn-whatsapp.btn-teleconsulta-hero{
+    margin-top:26px;
+    padding:16px 34px;
+    font-size:1.08rem;
+    border:none;
+    box-shadow:0 8px 22px rgba(24, 136, 66, 0.4);
+}
+
+/* ==================================================
+   CREDENCIAIS EM DESTAQUE NO HERO
+================================================== */
+
+.hero-credenciais{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+}
+
+.hero-credenciais li{
+    font-size:0.88rem;
+    font-weight:600;
+    color:var(--primary);
+    background:rgba(63, 127, 109, 0.1);
+    border:1px solid rgba(63, 127, 109, 0.3);
+    padding:6px 16px;
+    border-radius:50px;
+}
+
+/* ==================================================
+   BOTÃO "CONSULTAR CURRÍCULO"
+================================================== */
+
+.btn-curriculo{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 22px 12px 14px;
+    background:var(--white);
+    color:var(--primary);
+    border:1.5px solid var(--primary);
+    border-radius:16px;
+    box-shadow:var(--shadow-sm);
+    text-align:left;
+    transition:background .3s, color .3s, transform .25s, box-shadow .3s;
+}
+
+.btn-curriculo-icone{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--primary);
+    color:var(--white);
+    transition:background .3s, color .3s;
+}
+
+.btn-curriculo-texto{
+    display:flex;
+    flex-direction:column;
+    line-height:1.3;
+}
+
+.btn-curriculo-texto strong{
+    font-size:1rem;
+    font-weight:700;
+}
+
+.btn-curriculo-texto small{
+    font-size:0.78rem;
+    color:var(--text-muted);
+    transition:color .3s;
+}
+
+.btn-curriculo-seta{
+    font-size:1.25rem;
+    margin-left:4px;
+    transition:transform .25s;
+}
+
+.btn-curriculo:hover{
+    background:var(--primary);
+    color:var(--white);
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(40, 89, 79, 0.28);
+}
+
+.btn-curriculo:hover .btn-curriculo-icone{
+    background:var(--white);
+    color:var(--primary);
+}
+
+.btn-curriculo:hover .btn-curriculo-texto small{
+    color:rgba(255, 255, 255, 0.85);
+}
+
+.btn-curriculo:hover .btn-curriculo-seta{
+    transform:translateX(5px);
+}
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+@media (max-width:768px){
+    .hero-credenciais{
+        justify-content:center;
+    }
+}
+
+/* celular: no topo mostra "Teleconsulta" (curto); o botão grande do hero tem o texto completo */
+@media (max-width:560px){
+    .topbar-actions .btn-whatsapp.btn-teleconsulta{
+        font-size:0.82rem;
+        gap:6px;
+        padding:9px 13px;
+    }
+
+    .topbar-actions .btn-teleconsulta .txt-longo{
+        display:none;
+    }
+
+    .topbar-actions .btn-teleconsulta .txt-curto{
+        display:inline;
+    }
+
+    .topbar-actions .btn-whatsapp.btn-teleconsulta .whatsapp-icon{
+        width:18px;
+        height:18px;
+    }
+
+    .btn-curriculo{
+        padding-right:16px;
+    }
+}
+
+/* ==================================================
+   CORREÇÃO: CONTROLES DO CARROSSEL NO CELULAR
+   Com 24 indicadores de 24px, a linha passava da largura da tela
+   (rolagem horizontal da página e botão de pausa fora da área visível).
+   Agora os indicadores quebram em mais de uma linha.
+================================================== */
+
+.carousel-controles{
+    flex-wrap:wrap;
+}
+
+.carousel-dots{
+    flex-wrap:wrap;
+    max-width:100%;
 }
